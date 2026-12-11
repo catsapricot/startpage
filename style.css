@@ -20,13 +20,12 @@ body {
   padding: 0;
 }
 
-/* ---------- small search at the top center ---------- */
+/* ---------- small search at the bottom left ---------- */
 
 .search {
-  position: absolute;
-  top: 40px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: fixed;
+  bottom: 24px;
+  left: 28px;
   display: flex;
   align-items: center;
   width: 320px;
@@ -49,11 +48,6 @@ body {
   color: var(--color-fg);
   font: inherit;
   caret-color: var(--color-link-hover);
-}
-
-.search input::placeholder {
-  color: var(--color-link);
-  opacity: 0.5;
 }
 
 /* ---------- original layout ---------- */
