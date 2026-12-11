@@ -1,15 +1,16 @@
 :root {
-    --color-bg: #282828;
-    --color-fg: #EADBB2;
-    --color-link: #8F9191;
-    --color-link-visited: #668F8B;
-    --color-link-hover: #FA7921 ;
+  --color-bg: #282828;
+  --color-fg: #EADBB2;
+  --color-link: #8F9191;
+  --color-link-visited: #668F8B;
+  --color-link-hover: #FA7921;
 }
 
-html, body {
+html,
+body {
   background: var(--color-bg);
   color: var(--color-fg);
-  font-family: "Fira Code";
+  font-family: "Fira Code", "JetBrains Mono", Menlo, Consolas, monospace;
   height: 100%;
   width: 100%;
   margin: 0;
@@ -43,59 +44,75 @@ html, body {
   max-height: 100%;
 }
 
+/* ---------- terminal prompt = search bar ---------- */
+
 .head {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  justify-content: center;
   font-size: 40px;
   padding-top: 20px;
-}
-
-.head p {
   margin: 20px 0;
 }
 
-.search {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 10px;
+.prompt {
+  max-width: 100%;
+  cursor: text;
+  white-space: pre-wrap;
+  /* show typed spaces */
+  overflow-wrap: anywhere;
+  /* long queries wrap instead of overflowing */
+  text-align: left;
 }
 
-.search form {
-  display: flex;
-  align-items: center;
-  width: 75%;
-  border-bottom: 2px solid var(--color-link);
-  padding: 6px 4px;
-  transition: border-color 0.2s ease;
-}
-
-.search form:focus-within {
-  border-bottom-color: var(--color-link-hover);
-}
-
-.search-prompt {
+/* typed text */
+#typed-before,
+#typed-after {
   color: var(--color-link-hover);
-  font-size: 18px;
-  margin-right: 10px;
-  user-select: none;
 }
 
-.search input {
-  width: 100%;
-  background: transparent;
-  border: none;
-  outline: none;
-  color: var(--color-fg);
-  font-family: "Fira Code", monospace;
-  font-size: 16px;
-  caret-color: var(--color-link-hover);
+/* the real input is invisible; it just receives keystrokes */
+.hidden-input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  border: 0;
+  padding: 0;
+  pointer-events: none;
 }
 
-.search input::placeholder {
-  color: var(--color-link);
-  opacity: 0.6;
+/* cursor in the middle of the text: highlighted block */
+.cursor.block {
+  color: var(--color-bg);
+  background: var(--color-fg);
 }
+
+.cursor.block.blinking {
+  animation: block-blink 1s step-end infinite;
+}
+
+/* when the page loses focus, dim the cursor */
+.cursor.idle {
+  animation: none;
+  opacity: 0.35;
+}
+
+@keyframes block-blink {
+  0% {
+    background: var(--color-fg);
+    color: var(--color-bg);
+  }
+
+  50% {
+    background: transparent;
+    color: var(--color-link-hover);
+  }
+}
+
+/* ---------- bookmarks ---------- */
 
 .category {
   display: flex;

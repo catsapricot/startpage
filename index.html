@@ -3,8 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>~/startpage</title>
+    <title>New Tab</title>
     <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firacode@6.2.0/distr/fira_code.css">
 </head>
 
 <body>
@@ -16,16 +17,14 @@
         </div>
 
         <div class="right-container">
-            <div class="head">
-                <p>> cd ~/<span class="blinking">_</span></p>
-            </div>
-
-            <div class="search">
-                <form action="https://www.google.com/search" method="get" autocomplete="off">
-                    <span class="search-prompt">></span>
-                    <input id="search-input" type="text" name="q" placeholder="search..." autofocus />
-                </form>
-            </div>
+            <form class="head" action="https://www.google.com/search" method="get" autocomplete="off">
+                <label for="search-input" class="prompt">
+                    <span class="prompt-static">&gt; cd ~/</span><span id="typed-before"></span><span id="cursor"
+                        class="cursor blinking">_</span><span id="typed-after"></span>
+                </label>
+                <input id="search-input" class="hidden-input" type="text" name="q" autocomplete="off"
+                    autocapitalize="off" spellcheck="false" autofocus />
+            </form>
 
             <div class="bookmarks">
                 <div class="category">
@@ -79,12 +78,64 @@
     </div>
 
     <script>
-        const searchInput = document.getElementById("search-input");
-        window.addEventListener("load", () => searchInput.focus());
+        const input = document.getElementById("search-input");
+        const before = document.getElementById("typed-before");
+        const after = document.getElementById("typed-after");
+        const cursor = document.getElementById("cursor");
+
+        // Draw the typed text around a terminal-style cursor
+        function render() {
+            const value = input.value;
+            const pos = input.selectionStart ?? value.length;
+
+            before.textContent = value.slice(0, pos);
+
+            if (pos >= value.length) {
+                // cursor at the end: blinking underscore, as before
+                cursor.textContent = "_";
+                cursor.classList.remove("block");
+                after.textContent = "";
+            } else {
+                // cursor in the middle (arrow keys): highlight the char under it
+                cursor.textContent = value[pos];
+                cursor.classList.add("block");
+                after.textContent = value.slice(pos + 1);
+            }
+
+            // keep the cursor solid while typing, then resume blinking
+            cursor.classList.remove("blinking");
+            void cursor.offsetWidth;
+            cursor.classList.add("blinking");
+        }
+
+        input.addEventListener("input", render);
+        input.addEventListener("keydown", () => requestAnimationFrame(render));
+        input.addEventListener("keyup", render);
+        input.addEventListener("select", render);
+
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                input.value = "";
+                render();
+            }
+        });
+
+        // Don't submit an empty search
+        document.querySelector("form.head").addEventListener("submit", (e) => {
+            if (!input.value.trim()) e.preventDefault();
+        });
+
+        input.addEventListener("focus", () => cursor.classList.remove("idle"));
+        input.addEventListener("blur", () => cursor.classList.add("idle"));
+
+        window.addEventListener("load", () => input.focus());
+        window.addEventListener("pageshow", () => { render(); input.focus(); });
+
+        // Typing anywhere on the page goes to the prompt
         document.addEventListener("keydown", (e) => {
             if (e.ctrlKey || e.metaKey || e.altKey) return;
-            if (document.activeElement !== searchInput && e.key.length === 1) {
-                searchInput.focus();
+            if (document.activeElement !== input && e.key.length === 1) {
+                input.focus();
             }
         });
     </script>
