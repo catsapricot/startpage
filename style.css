@@ -11,6 +11,10 @@ body {
   background: var(--color-bg);
   color: var(--color-fg);
   font-family: "Fira Code", "JetBrains Mono", Menlo, Consolas, monospace;
+  font-weight: 500;
+  /* Fira Code Medium: less thin on macOS */
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
   height: 100%;
   width: 100%;
   margin: 0;
@@ -19,7 +23,7 @@ body {
 
 .container {
   display: grid;
-  grid-template-columns: 1fr 460px 600px 1fr;
+  grid-template-columns: 1fr 460px 680px 1fr;
   grid-template-areas:
     ". left right .";
   column-gap: 80px;
@@ -117,12 +121,13 @@ body {
 .category {
   display: flex;
   flex-direction: column;
-  width: 180px;
+  flex: 0 0 auto;
 }
 
 .bookmarks {
   display: flex;
   justify-content: center;
+  gap: 36px;
 }
 
 .links {
@@ -135,12 +140,15 @@ body {
 
 .title {
   font-size: 20px;
+  font-weight: 700;
 }
 
 li {
   font-size: 16px;
   list-style-type: none;
-  padding: 5px
+  padding: 5px;
+  white-space: nowrap;
+  /* "gmail (cats)" stays on one line */
 }
 
 a:link {
