@@ -12,7 +12,6 @@ body {
   color: var(--color-fg);
   font-family: "Fira Code", "JetBrains Mono", Menlo, Consolas, monospace;
   font-weight: 500;
-  /* Fira Code Medium: less thin on macOS */
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
   height: 100%;
@@ -20,6 +19,44 @@ body {
   margin: 0;
   padding: 0;
 }
+
+/* ---------- small search at the top center ---------- */
+
+.search {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  width: 320px;
+  font-size: 15px;
+  z-index: 1;
+}
+
+.search-prompt {
+  color: var(--color-link-hover);
+  margin-right: 8px;
+  user-select: none;
+}
+
+.search input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  color: var(--color-fg);
+  font: inherit;
+  caret-color: var(--color-link-hover);
+}
+
+.search input::placeholder {
+  color: var(--color-link);
+  opacity: 0.5;
+}
+
+/* ---------- original layout ---------- */
 
 .container {
   display: grid;
@@ -48,75 +85,13 @@ body {
   max-height: 100%;
 }
 
-/* ---------- terminal prompt = search bar ---------- */
-
 .head {
-  position: relative;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   font-size: 40px;
   padding-top: 20px;
-  margin: 20px 0;
 }
-
-.prompt {
-  max-width: 100%;
-  cursor: text;
-  white-space: pre-wrap;
-  /* show typed spaces */
-  overflow-wrap: anywhere;
-  /* long queries wrap instead of overflowing */
-  text-align: left;
-}
-
-/* typed text */
-#typed-before,
-#typed-after {
-  color: var(--color-link-hover);
-}
-
-/* the real input is invisible; it just receives keystrokes */
-.hidden-input {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  border: 0;
-  padding: 0;
-  pointer-events: none;
-}
-
-/* cursor in the middle of the text: highlighted block */
-.cursor.block {
-  color: var(--color-bg);
-  background: var(--color-fg);
-}
-
-.cursor.block.blinking {
-  animation: block-blink 1s step-end infinite;
-}
-
-/* when the page loses focus, dim the cursor */
-.cursor.idle {
-  animation: none;
-  opacity: 0.35;
-}
-
-@keyframes block-blink {
-  0% {
-    background: var(--color-fg);
-    color: var(--color-bg);
-  }
-
-  50% {
-    background: transparent;
-    color: var(--color-link-hover);
-  }
-}
-
-/* ---------- bookmarks ---------- */
 
 .category {
   display: flex;
@@ -148,7 +123,6 @@ li {
   list-style-type: none;
   padding: 5px;
   white-space: nowrap;
-  /* "gmail (cats)" stays on one line */
 }
 
 a:link {
