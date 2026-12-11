@@ -20,6 +20,13 @@
                 <p>> cd ~/<span class="blinking">_</span></p>
             </div>
 
+            <div class="search">
+                <form action="https://www.google.com/search" method="get" autocomplete="off">
+                    <span class="search-prompt">></span>
+                    <input id="search-input" type="text" name="q" placeholder="search..." autofocus />
+                </form>
+            </div>
+
             <div class="bookmarks">
                 <div class="category">
                     <div class="links">
@@ -70,6 +77,17 @@
             </div>
         </div>
     </div>
+
+    <script>
+        const searchInput = document.getElementById("search-input");
+        window.addEventListener("load", () => searchInput.focus());
+        document.addEventListener("keydown", (e) => {
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            if (document.activeElement !== searchInput && e.key.length === 1) {
+                searchInput.focus();
+            }
+        });
+    </script>
 </body>
 
 </html>
