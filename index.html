@@ -9,12 +9,6 @@
 </head>
 
 <body>
-    <form class="search" action="https://www.google.com/search" method="get" autocomplete="off">
-        <span class="search-prompt">&gt;</span>
-        <input id="search-input" type="text" name="q" autocomplete="off" autocapitalize="off" spellcheck="false"
-            autofocus />
-    </form>
-
     <div class="container">
         <div class="left-container">
             <div class="gif">
@@ -31,10 +25,10 @@
                 <div class="category">
                     <div class="links">
                         <li class="title">work</li>
-                        <li><a href="https://calendar.google.com/calendar/u/1/r">calendar</a></li>
-                        <li><a href="https://keep.google.com/u/1/">keep</a></li>
-                        <li><a href="http://mail.google.com/mail/u/0/">gmail (cats)</a></li>
-                        <li><a href="http://mail.google.com/mail/u/1/">gmail (zaia)</a></li>
+                        <li><a href="https://calendar.google.com/calendar/u/0/r">calendar</a></li>
+                        <li><a href="https://keep.google.com/u/0/">keep</a></li>
+                        <li><a href="http://mail.google.com/mail/u/1/">gmail (cats)</a></li>
+                        <li><a href="http://mail.google.com/mail/u/0/">gmail (zaia)</a></li>
                         <li><a href="https://outlook.office.com/mail/">outlook</a></li>
                     </div>
                 </div>
@@ -79,31 +73,6 @@
             </div>
         </div>
     </div>
-
-    <script>
-        const input = document.getElementById("search-input");
-
-        window.addEventListener("load", () => input.focus());
-        window.addEventListener("pageshow", () => input.focus());
-
-        // Esc clears the search
-        input.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") input.value = "";
-        });
-
-        // Don't submit an empty search
-        document.querySelector("form.search").addEventListener("submit", (e) => {
-            if (!input.value.trim()) e.preventDefault();
-        });
-
-        // Typing anywhere on the page goes to the search
-        document.addEventListener("keydown", (e) => {
-            if (e.ctrlKey || e.metaKey || e.altKey) return;
-            if (document.activeElement !== input && e.key.length === 1) {
-                input.focus();
-            }
-        });
-    </script>
 </body>
 
 </html>
