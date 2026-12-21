@@ -1,9 +1,20 @@
-:root {
+/* ---------- themes ---------- */
+
+:root,
+[data-theme="gruvbox"] {
   --color-bg: #282828;
   --color-fg: #EADBB2;
   --color-link: #8F9191;
   --color-link-visited: #668F8B;
   --color-link-hover: #FA7921;
+}
+
+[data-theme="catppuccin-frappe"] {
+  --color-bg: #303446;           /* base */
+  --color-fg: #C6D0F5;           /* text */
+  --color-link: #949CBB;         /* overlay2 */
+  --color-link-visited: #81C8BE; /* teal */
+  --color-link-hover: #CA9EE6;   /* mauve */
 }
 
 html,
@@ -18,36 +29,34 @@ body {
   width: 100%;
   margin: 0;
   padding: 0;
+  transition: background-color 0.2s, color 0.2s;
 }
 
-/* ---------- small search at the bottom left ---------- */
+/* ---------- theme toggle at the bottom right ---------- */
 
-.search {
+#theme-toggle {
   position: fixed;
   bottom: 24px;
-  left: 28px;
-  display: flex;
-  align-items: center;
-  width: 320px;
-  font-size: 15px;
-  z-index: 1;
-}
-
-.search-prompt {
-  color: var(--color-link-hover);
-  margin-right: 8px;
-  user-select: none;
-}
-
-.search input {
-  flex: 1;
-  background: transparent;
+  right: 28px;
+  background: none;
   border: none;
-  outline: none;
   padding: 0;
-  color: var(--color-fg);
   font: inherit;
-  caret-color: var(--color-link-hover);
+  font-size: 14px;
+  color: var(--color-link);
+  cursor: pointer;
+  opacity: 0.7;
+  z-index: 1;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+#theme-toggle:hover {
+  opacity: 1;
+  color: var(--color-link-hover);
+}
+
+#theme-toggle:focus {
+  outline: none;
 }
 
 /* ---------- original layout ---------- */
@@ -65,7 +74,8 @@ body {
 
 .left-container {
   grid-area: left;
-  aspect-ratio: 1/1;
+  width: 100%;
+  aspect-ratio: 1 / 1;
 }
 
 .right-container {
@@ -74,10 +84,34 @@ body {
   width: 100%;
 }
 
-.gif img {
-  max-width: 100%;
-  max-height: 100%;
+/* ---------- image per theme (always 1:1) ---------- */
+
+.gif {
+  width: 100%;
+  height: 100%;
 }
+
+.theme-img {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gruvbox-img {
+  display: block;
+}
+
+[data-theme="catppuccin-frappe"] .gruvbox-img {
+  display: none;
+}
+
+[data-theme="catppuccin-frappe"] .frappe-img {
+  display: block;
+  object-position: 70% center; /* fokus ke wajah */
+}
+
+/* ---------- text ---------- */
 
 .head {
   display: flex;
